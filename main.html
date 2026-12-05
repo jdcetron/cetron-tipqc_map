@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T.I.P. QC Campus Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">T.I.P.</span>
+      <span class="brand-text">QC Campus Map</span>
+    </div>
+    <nav id="categoryNav"></nav>
+  </header>
+
+  <main class="map-wrap">
+    <form id="searchForm" class="search" autocomplete="off">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input type="text" id="search" placeholder="Search building, office or room code (e.g. B5, Q-9101)" aria-label="Search">
+      <ul id="suggestions" role="listbox"></ul>
+    </form>
+
+    <div class="controls">
+      <button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+      <button id="toggle3d" title="Switch to 2D" aria-label="Toggle 2D or 3D">2D</button>
+      <button id="reset" title="Reset view" aria-label="Reset view">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>
+      </button>
+    </div>
+
+    <p id="message"></p>
+    <div id="tooltip"></div>
+
+    <aside id="drawer" aria-live="polite">
+      <button id="closeDrawer" title="Close" aria-label="Close">×</button>
+      <span id="drawerTag"></span>
+      <h2><span id="drawerId" class="mono"></span><span id="drawerName"></span></h2>
+      <p id="drawerDesc"></p>
+      <h3>Floor directory</h3>
+      <div id="drawerFloors"></div>
+      <div class="drawer-actions">
+        <button id="directionsBtn">Get directions</button>
+        <button id="focusBtn" class="ghost">Zoom to building</button>
+      </div>
+      <p id="routeInfo"></p>
+    </aside>
+
+    <svg id="map" viewBox="-335 -10 588 345" preserveAspectRatio="xMidYMid meet">
+      <g id="grid"></g>
+      <g id="ground"></g>
+      <g id="shadows"></g>
+      <g id="route"></g>
+      <g id="buildings"></g>
+      <g id="tags"></g>
+    </svg>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
